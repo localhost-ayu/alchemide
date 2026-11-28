@@ -6,6 +6,10 @@ import {
   mascotFromPath,
   NO_CUSTOM_LOOK,
   readCustomLook,
+  removeBackground,
+  removeMascot,
+  replaceBackground,
+  replaceMascot,
   shownBackground,
   shownMascot,
   withCustomLook,
@@ -96,4 +100,57 @@ describe("adjusting the background and mascot on screen", () => {
     expect(shownMascot(look)).toBeNull();
     expect(changeMascot(changeBackground(look, { dim: 0 }), { size: 64 })).toBe(look);
   });
+});
+
+const plain = { theme: FALLBACK_THEME, custom: NO_CUSTOM_LOOK };
+
+test("a chosen background replaces the file but keeps the adjustments", () => {
+  const first = replaceBackground(plain, "backgrounds/lab.png");
+  expect(first.custom.background).toEqual(backgroundFromPath("backgrounds/lab.png"));
+
+  const tuned = changeBackground(first, { dim: 0.2, fit: "contain" });
+  const second = replaceBackground(tuned, "backgrounds/loop.webm");
+
+  expect(second.custom.background).toMatchObject({
+    type: "video",
+    path: "backgrounds/loop.webm",
+    dim: 0.2,
+    fit: "contain",
+  });
+});
+
+test("a chosen mascot keeps its corner, size and opacity", () => {
+  const tuned = changeMascot(replaceMascot(plain, "mascots/a.png"), {
+    size: 120,
+    corner: "top-left",
+  });
+
+  const next = replaceMascot(tuned, "mascots/dance.gif");
+
+  expect(next.custom.mascot).toMatchObject({
+    path: "mascots/dance.gif",
+    size: 120,
+    corner: "top-left",
+  });
+});
+
+test("removing drops your own file first, then the theme's", () => {
+  const image = backgroundFromPath("backgrounds/theme.png");
+  const withTheme = {
+    theme: { ...FALLBACK_THEME, background: image, mascot: mascotFromPath("m.png") },
+    custom: NO_CUSTOM_LOOK,
+  };
+  const withBoth = replaceMascot(
+    replaceBackground(withTheme, "backgrounds/mine.png"),
+    "mascots/mine.png",
+  );
+
+  const once = removeMascot(removeBackground(withBoth));
+  expect(shownBackground(once)?.path).toBe("backgrounds/theme.png");
+  expect(shownMascot(once)?.path).toBe("m.png");
+
+  const twice = removeMascot(removeBackground(once));
+  expect(shownBackground(twice)).toBeNull();
+  expect(twice.theme.background).toEqual({ type: "solid", color: FALLBACK_THEME.ui.bg });
+  expect(shownMascot(twice)).toBeNull();
 });

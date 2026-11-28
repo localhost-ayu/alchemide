@@ -151,7 +151,8 @@ test("asks for a background and a mascot before offering their sliders", () => {
 
   expect(screen.queryByRole("slider", { name: "Background dim" })).toBeNull();
   expect(screen.queryByRole("slider", { name: "Mascot size" })).toBeNull();
-  expect(screen.getByText(/Choose a background image/)).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Choose background…" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Choose mascot…" })).toBeTruthy();
 });
 
 test("adjusts your own background and mascot live and keeps them in the settings", async () => {
@@ -335,4 +336,64 @@ test("undo brings back the theme without closing, and defaults applies the defau
   fireEvent.click(screen.getByRole("button", { name: "Defaults" }));
   expect(root.style.getPropertyValue("--color-bg")).toBe("#120f1a");
   expect(screen.getByRole("complementary", { name: "Theme editor" })).toBeTruthy();
+});
+
+test("chooses a background and a mascot from the editor, previewed and saved", async () => {
+  await saveSettings({ effects: { background: false, mascot: false } });
+  await initThemes();
+  render(<ThemeEditor />);
+  openEditor();
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Choose background…" }));
+  });
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Choose mascot…" }));
+  });
+
+  expect(root.dataset.background).toBe("true");
+  expect(root.dataset.mascot).toBe("true");
+  expect(screen.getByRole("slider", { name: "Background dim" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Change mascot…" })).toBeTruthy();
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Save as new theme" }));
+  });
+
+  expect(await loadSettings()).toMatchObject({
+    background: { path: "backgrounds/sample-lab.svg" },
+    mascot: { path: "mascots/sample-flask.svg" },
+    effects: { background: true, mascot: true },
+  });
+});
+
+test("cancel forgets a background chosen in the editor", async () => {
+  await saveSettings({ effects: { background: false } });
+  await initThemes();
+  render(<ThemeEditor />);
+  openEditor();
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Choose background…" }));
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+
+  expect(root.dataset.background).toBe("false");
+  expect(useThemeStore.getState().custom.background).toBeNull();
+  expect((await loadSettings()).background).toBeUndefined();
+});
+
+test("removes your own mascot from the editor", async () => {
+  await saveSettings({ mascot: { path: "mascots/sample-flask.svg" } });
+  await initThemes();
+  render(<ThemeEditor />);
+  openEditor();
+
+  fireEvent.click(screen.getByRole("button", { name: "Remove mascot" }));
+  expect(screen.getByRole("button", { name: "Choose mascot…" })).toBeTruthy();
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Save as new theme" }));
+  });
+  expect(useThemeStore.getState().custom.mascot).toBeNull();
 });

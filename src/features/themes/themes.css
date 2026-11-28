@@ -465,3 +465,24 @@
   font: inherit;
   cursor: pointer;
 }
+
+.theme-editor__assets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.theme-editor__asset {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-hover);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.theme-editor__asset:hover {
+  border-color: var(--color-accent);
+}

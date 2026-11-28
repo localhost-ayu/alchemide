@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Choose, change and remove the background and the mascot right in the theme editor, with a live preview; Cancel and Undo changes bring back what you had, and changing a file keeps its adjustments
+
 ## [0.11.0] - 2026-11-27
 
 Git view and projects: an uncommitted changes tab with side-by-side diffs, a branch picker with details, search and create, history badges, and a recent projects switcher.

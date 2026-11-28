@@ -2,9 +2,17 @@ import { useEffect, useState } from "react";
 import { registerCommands } from "../../lib/commands";
 import { useDismiss } from "../../lib/dismiss";
 import { type MessageKey, useT } from "../../lib/i18n";
+import { importAsset } from "../../lib/ipc";
 import { DEFAULT_THEME } from "./builtinThemes";
 import { ColorField } from "./ColorField";
-import type { Look } from "./customLook";
+import {
+  type AssetChoice,
+  type Look,
+  removeBackground,
+  removeMascot,
+  replaceBackground,
+  replaceMascot,
+} from "./customLook";
 import { LookFields } from "./LookFields";
 import { addRecentColors, changedColors, loadRecentColors } from "./recentColors";
 import { ShapeFields } from "./ShapeFields";
@@ -15,12 +23,17 @@ import { currentUserTheme, saveEditedTheme } from "./themeLibrary";
 import { nameKey, nameProblem, uniqueName } from "./userThemes";
 import { allThemes, useThemeStore } from "./useThemeStore";
 
+type Shown = Record<AssetChoice, boolean>;
+
 type Session = {
   look: Look;
   original: Look;
   file: string | null;
   taken: string[];
+  shown: Shown;
 };
+
+const NOTHING_SHOWN: Shown = { background: false, mascot: false };
 
 const SUGGESTIONS_ID = "theme-editor-colors";
 
@@ -55,12 +68,22 @@ function startSession(): Session {
     original: { theme, custom },
     file: userTheme?.file ?? null,
     taken,
+    shown: NOTHING_SHOWN,
   };
 }
 
-function preview({ theme, custom }: Look): void {
+function effectsFor(theme: Look["theme"], shown: Shown) {
   const { effects } = useThemeStore.getState();
-  useThemeStore.getState().preview(theme, { ...effects, surface: theme.effects.surface }, custom);
+  return {
+    ...effects,
+    surface: theme.effects.surface,
+    background: effects.background || shown.background,
+    mascot: effects.mascot || shown.mascot,
+  };
+}
+
+function preview({ theme, custom }: Look, shown: Shown = NOTHING_SHOWN): void {
+  useThemeStore.getState().preview(theme, effectsFor(theme, shown), custom);
 }
 
 export function ThemeEditor() {
@@ -100,12 +123,26 @@ export function ThemeEditor() {
   const draft = look.theme;
   const problem = nameProblem(draft.name, taken);
 
-  const setLook = (next: Look) => {
-    setSession({ ...session, look: next });
-    preview(next);
+  const setLook = (next: Look, shown: Shown = session.shown) => {
+    setSession({ ...session, look: next, shown });
+    preview(next, shown);
   };
+  const pickAsset = async (kind: AssetChoice) => {
+    try {
+      const path = await importAsset(kind);
+      if (path) {
+        const replace = kind === "background" ? replaceBackground : replaceMascot;
+        setLook(replace(look, path), { ...session.shown, [kind]: true });
+      }
+    } catch (error) {
+      useThemeStore.setState({ warnings: [String(error)] });
+    }
+  };
+  const removeAsset = (kind: AssetChoice) =>
+    setLook(kind === "background" ? removeBackground(look) : removeMascot(look));
   const update = (changes: Partial<Theme>) => setLook({ ...look, theme: { ...draft, ...changes } });
-  const undo = () => setLook({ ...original, theme: { ...original.theme, name: draft.name } });
+  const undo = () =>
+    setLook({ ...original, theme: { ...original.theme, name: draft.name } }, NOTHING_SHOWN);
   const restoreDefaults = () =>
     setLook({ ...look, theme: applyStartingPoint(draft, DEFAULT_THEME) });
   const save = async () => {
@@ -119,8 +156,13 @@ export function ThemeEditor() {
       await useThemeStore.getState().setCustom(look.custom);
     }
     const { theme, effects, commit } = useThemeStore.getState();
-    if (effects.surface !== draft.effects.surface) {
-      await commit(theme, { ...effects, surface: draft.effects.surface });
+    const next = effectsFor(draft, session.shown);
+    if (
+      effects.surface !== next.surface ||
+      effects.background !== next.background ||
+      effects.mascot !== next.mascot
+    ) {
+      await commit(theme, next);
     }
   };
 
@@ -173,7 +215,12 @@ export function ThemeEditor() {
           />
         ))}
         <ShapeFields shape={draft.shape} onChange={(shape) => update({ shape })} />
-        <LookFields look={look} onChange={setLook} />
+        <LookFields
+          look={look}
+          onChange={(next) => setLook(next)}
+          onPick={pickAsset}
+          onRemove={removeAsset}
+        />
       </div>
       <datalist id={SUGGESTIONS_ID}>
         {[
