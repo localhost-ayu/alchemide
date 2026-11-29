@@ -72,3 +72,21 @@ test("blurs a layer over the wallpaper only while a file is open", async ({ page
   await page.getByRole("button", { name: "Close README.md" }).click();
   await expect(editorArea).toHaveCSS("backdrop-filter", "none");
 });
+
+test("chooses a background and a mascot from the theme editor", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Open folder" })).toBeVisible();
+
+  await page.keyboard.press("Control+k");
+  await page.keyboard.press("e");
+  const editor = page.getByRole("complementary", { name: "Theme editor" });
+  await editor.getByRole("button", { name: "Choose background…" }).click();
+  await editor.getByRole("button", { name: "Choose mascot…" }).click();
+
+  await expect(editor.getByRole("slider", { name: "Background dim" })).toBeVisible();
+  await expect(editor.getByRole("button", { name: "Remove mascot" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-background", "true");
+
+  await editor.getByRole("button", { name: "Cancel" }).click();
+  await expect(editor).toBeHidden();
+});

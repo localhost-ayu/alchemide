@@ -10,7 +10,7 @@ export const NO_CUSTOM_LOOK: CustomLook = { background: null, mascot: null };
 
 const VIDEO = /\.(?:mp4|webm)$/i;
 
-export function backgroundFromPath(path: string): ThemeBackground {
+export function backgroundFromPath(path: string): MediaBackground {
   return { type: VIDEO.test(path) ? "video" : "image", path, fit: "cover", blur: 0, dim: 0.55 };
 }
 
@@ -79,4 +79,46 @@ export function changeMascot(look: Look, changes: MascotChanges): Look {
     return look;
   }
   return { ...look, theme: { ...look.theme, mascot: { ...look.theme.mascot, ...changes } } };
+}
+
+export type AssetChoice = "background" | "mascot";
+
+export function replaceBackground(look: Look, path: string): Look {
+  const fresh = backgroundFromPath(path);
+  const current = shownBackground(look);
+  const background = current ? { ...current, type: fresh.type, path } : fresh;
+  return { ...look, custom: { ...look.custom, background } };
+}
+
+export function replaceMascot(look: Look, path: string): Look {
+  const current = shownMascot(look);
+  const mascot = current ? { ...current, path } : mascotFromPath(path);
+  return { ...look, custom: { ...look.custom, mascot } };
+}
+
+export function removeBackground(look: Look): Look {
+  if (asMedia(look.custom.background)) {
+    return { ...look, custom: { ...look.custom, background: null } };
+  }
+  if (!asMedia(look.theme.background)) {
+    return look;
+  }
+  const solid: ThemeBackground = { type: "solid", color: look.theme.ui.bg };
+  return { ...look, theme: { ...look.theme, background: solid } };
+}
+
+export function removeMascot(look: Look): Look {
+  if (look.custom.mascot) {
+    return { ...look, custom: { ...look.custom, mascot: null } };
+  }
+  return { ...look, theme: { ...look.theme, mascot: null } };
+}
+
+export function resetMascot(look: Look): Look {
+  const mascot = shownMascot(look);
+  if (!mascot) {
+    return look;
+  }
+  const { path: _path, ...defaults } = mascotFromPath(mascot.path);
+  return changeMascot(look, { ...defaults, layer: undefined, position: undefined });
 }

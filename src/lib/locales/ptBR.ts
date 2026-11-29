@@ -138,8 +138,16 @@ export const ptBR: Messages = {
   "themes.inFrontOfCode": "Na frente do código",
   "themes.mascotLocked": "Travado (os cliques atravessam)",
   "themes.backToCorner": "Voltar para o canto",
-  "themes.chooseBackgroundHint": "Escolha uma imagem de fundo com Ctrl+K M para ajustá-la.",
-  "themes.chooseMascotHint": "Escolha uma imagem de mascote com Ctrl+K M para ajustá-la.",
+  "themes.chooseBackground": "Escolher fundo…",
+  "themes.changeBackground": "Trocar fundo…",
+  "themes.removeBackground": "Remover fundo",
+  "themes.backgroundFormats": "Uma imagem (PNG, JPEG, WebP, GIF) ou um vídeo (MP4, WebM).",
+  "themes.chooseMascot": "Escolher mascote…",
+  "themes.changeMascot": "Trocar mascote…",
+  "themes.removeMascot": "Remover mascote",
+  "themes.resetMascot": "Restaurar tamanho, opacidade e canto do mascote",
+  "themes.mascotFormats":
+    "PNG, WebP ou GIF; os animados se mexem, e os transparentes ficam melhores.",
   "themes.readabilityWarning":
     "O texto dos painéis pode ficar difícil de ler sobre as partes claras do fundo. Use pelo menos {value}.",
   "themes.useValue": "Usar {value}",

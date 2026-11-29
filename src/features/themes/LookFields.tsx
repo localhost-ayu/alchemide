@@ -1,9 +1,11 @@
 import { type MessageKey, useT } from "../../lib/i18n";
 import { minimumPanelOpacity } from "./colors";
 import {
+  type AssetChoice,
   changeBackground,
   changeMascot,
   type Look,
+  resetMascot,
   shownBackground,
   shownMascot,
 } from "./customLook";
@@ -20,6 +22,8 @@ import {
 type LookFieldsProps = {
   look: Look;
   onChange: (look: Look) => void;
+  onPick: (kind: AssetChoice) => void;
+  onRemove: (kind: AssetChoice) => void;
 };
 
 const CORNERS: [Corner, MessageKey][] = [
@@ -45,7 +49,7 @@ const toCorner = (value: string): Corner =>
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 const pixels = (value: number) => `${value}px`;
 
-export function LookFields({ look, onChange }: LookFieldsProps) {
+export function LookFields({ look, onChange, onPick, onRemove }: LookFieldsProps) {
   const t = useT();
   const { glass } = look.theme;
   const background = shownBackground(look);
@@ -116,6 +120,20 @@ export function LookFields({ look, onChange }: LookFieldsProps) {
         </div>
       )}
       <h3>{t("themes.background")}</h3>
+      <div className="theme-editor__assets">
+        <button type="button" className="theme-editor__asset" onClick={() => onPick("background")}>
+          {background ? t("themes.changeBackground") : t("themes.chooseBackground")}
+        </button>
+        {background && (
+          <button
+            type="button"
+            className="theme-editor__asset"
+            onClick={() => onRemove("background")}
+          >
+            {t("themes.removeBackground")}
+          </button>
+        )}
+      </div>
       {background ? (
         <>
           <RangeField
@@ -185,9 +203,19 @@ export function LookFields({ look, onChange }: LookFieldsProps) {
           )}
         </>
       ) : (
-        <p className="theme-editor__hint">{t("themes.chooseBackgroundHint")}</p>
+        <p className="theme-editor__hint">{t("themes.backgroundFormats")}</p>
       )}
       <h3>{t("themes.mascot")}</h3>
+      <div className="theme-editor__assets">
+        <button type="button" className="theme-editor__asset" onClick={() => onPick("mascot")}>
+          {mascot ? t("themes.changeMascot") : t("themes.chooseMascot")}
+        </button>
+        {mascot && (
+          <button type="button" className="theme-editor__asset" onClick={() => onRemove("mascot")}>
+            {t("themes.removeMascot")}
+          </button>
+        )}
+      </div>
       {mascot ? (
         <>
           <RangeField
@@ -249,6 +277,13 @@ export function LookFields({ look, onChange }: LookFieldsProps) {
               onChange={(event) => setMascotLocked(event.target.checked)}
             />
           </label>
+          <button
+            type="button"
+            className="theme-editor__asset"
+            onClick={() => onChange(resetMascot(look))}
+          >
+            {t("themes.resetMascot")}
+          </button>
           {mascot.position && (
             <button
               type="button"
@@ -260,7 +295,7 @@ export function LookFields({ look, onChange }: LookFieldsProps) {
           )}
         </>
       ) : (
-        <p className="theme-editor__hint">{t("themes.chooseMascotHint")}</p>
+        <p className="theme-editor__hint">{t("themes.mascotFormats")}</p>
       )}
     </>
   );

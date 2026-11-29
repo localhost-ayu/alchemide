@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Choose, change and remove the background and the mascot right in the theme editor, with a live preview; Cancel and Undo changes bring back what you had, and changing a file keeps its adjustments
+- "Reset mascot size, opacity and corner" in the theme editor puts the mascot back in its default place and look, keeping the image
+
+### Fixed
+
+- Changing the mascot image (also from `Ctrl+K M`) no longer sends it back to the bottom right corner at medium opacity: its corner, position, size, opacity and layer are kept. The same goes for the dim, blur and fit of a new background
+- The theme editor buttons no longer squeeze into tall, wrapped boxes: Undo changes and Defaults sit above Cancel and Save, each on one line
+
 ## [0.11.0] - 2026-11-27
 
 Git view and projects: an uncommitted changes tab with side-by-side diffs, a branch picker with details, search and create, history badges, and a recent projects switcher.
