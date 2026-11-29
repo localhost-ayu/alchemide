@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Changing the mascot image (also from `Ctrl+K M`) no longer sends it back to the bottom right corner at medium opacity: its corner, position, size, opacity and layer are kept. The same goes for the dim, blur and fit of a new background
+- The theme editor buttons no longer squeeze into tall, wrapped boxes: Undo changes and Defaults sit above Cancel and Save, each on one line
 
 ## [0.11.0] - 2026-11-27
 
