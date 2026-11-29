@@ -125,7 +125,8 @@ accepted; animated ones stand still on their first frame when animations are off
 The theme editor (`Ctrl+K E`) has "Choose background…" and "Choose mascot…" under Background and
 Mascot, then "Change…" and "Remove": the choice previews right away (turning the background or
 mascot effect on if it was off), Cancel and Undo changes bring back what you had, and Save keeps
-it. Change keeps the current dim, blur, fit, corner, size and opacity. Remove drops your own file
+it. Change keeps the current dim, blur, fit, corner, position, size, opacity and layer, here and
+in `Ctrl+K M`; "Reset mascot size, opacity and corner" goes back to the defaults when you want. Remove drops your own file
 first and then the theme's. The mood picker (`Ctrl+K M`) has the same actions to choose a
 background image or video and a mascot image, and to remove them. The chosen file is copied into `backgrounds/` or `mascots/` in the
 config folder with a sanitized name, and the settings keep only that relative path. A custom

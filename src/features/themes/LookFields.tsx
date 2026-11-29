@@ -5,6 +5,7 @@ import {
   changeBackground,
   changeMascot,
   type Look,
+  resetMascot,
   shownBackground,
   shownMascot,
 } from "./customLook";
@@ -276,6 +277,13 @@ export function LookFields({ look, onChange, onPick, onRemove }: LookFieldsProps
               onChange={(event) => setMascotLocked(event.target.checked)}
             />
           </label>
+          <button
+            type="button"
+            className="theme-editor__asset"
+            onClick={() => onChange(resetMascot(look))}
+          >
+            {t("themes.resetMascot")}
+          </button>
           {mascot.position && (
             <button
               type="button"

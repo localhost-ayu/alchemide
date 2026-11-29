@@ -1,5 +1,5 @@
 import { importAsset } from "../../lib/ipc";
-import { backgroundFromPath, mascotFromPath } from "./customLook";
+import { replaceBackground, replaceMascot } from "./customLook";
 import type { LookAction } from "./moodOptions";
 import { useThemeStore } from "./useThemeStore";
 
@@ -15,11 +15,12 @@ async function pick(kind: "background" | "mascot"): Promise<void> {
   if (!path) {
     return;
   }
-  const { setCustom } = useThemeStore.getState();
+  const { theme, custom, setCustom } = useThemeStore.getState();
+  const look = { theme, custom };
   if (kind === "background") {
-    await setCustom({ background: backgroundFromPath(path) });
+    await setCustom({ background: replaceBackground(look, path).custom.background });
   } else {
-    await setCustom({ mascot: mascotFromPath(path) });
+    await setCustom({ mascot: replaceMascot(look, path).custom.mascot });
   }
   await turnOn(kind);
 }

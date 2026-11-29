@@ -145,6 +145,7 @@ export const ptBR: Messages = {
   "themes.chooseMascot": "Escolher mascote…",
   "themes.changeMascot": "Trocar mascote…",
   "themes.removeMascot": "Remover mascote",
+  "themes.resetMascot": "Restaurar tamanho, opacidade e canto do mascote",
   "themes.mascotFormats":
     "PNG, WebP ou GIF; os animados se mexem, e os transparentes ficam melhores.",
   "themes.readabilityWarning":

@@ -397,3 +397,17 @@ test("removes your own mascot from the editor", async () => {
   });
   expect(useThemeStore.getState().custom.mascot).toBeNull();
 });
+
+test("resets the mascot size, opacity and corner on request", async () => {
+  await saveSettings({
+    mascot: { path: "mascots/sample-flask.svg", size: 96, corner: "top-left" },
+  });
+  await initThemes();
+  render(<ThemeEditor />);
+  openEditor();
+
+  fireEvent.click(screen.getByRole("button", { name: "Reset mascot size, opacity and corner" }));
+
+  expect(root.style.getPropertyValue("--mascot-size")).toBe("280px");
+  expect(root.dataset.mascotCorner).toBe("bottom-right");
+});

@@ -143,6 +143,7 @@ export const en = {
   "themes.chooseMascot": "Choose mascot…",
   "themes.changeMascot": "Change mascot…",
   "themes.removeMascot": "Remove mascot",
+  "themes.resetMascot": "Reset mascot size, opacity and corner",
   "themes.mascotFormats": "PNG, WebP or GIF; animated ones move, and transparent ones look best.",
   "themes.readabilityWarning":
     "Text on the panels may be hard to read over light parts of the background. Use at least {value}.",

@@ -10,6 +10,7 @@ import {
   removeMascot,
   replaceBackground,
   replaceMascot,
+  resetMascot,
   shownBackground,
   shownMascot,
   withCustomLook,
@@ -153,4 +154,17 @@ test("removing drops your own file first, then the theme's", () => {
   expect(shownBackground(twice)).toBeNull();
   expect(twice.theme.background).toEqual({ type: "solid", color: FALLBACK_THEME.ui.bg });
   expect(shownMascot(twice)).toBeNull();
+});
+
+test("resetting the mascot keeps the image and restores size, opacity and corner", () => {
+  const moved = changeMascot(replaceMascot(plain, "mascots/dance.gif"), {
+    size: 64,
+    opacity: 1,
+    corner: "top-left",
+    layer: "front",
+    position: { x: 0.5, y: 0.5 },
+  });
+
+  expect(shownMascot(resetMascot(moved))).toEqual(mascotFromPath("mascots/dance.gif"));
+  expect(resetMascot(plain)).toBe(plain);
 });

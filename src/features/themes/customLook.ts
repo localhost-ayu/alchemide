@@ -113,3 +113,12 @@ export function removeMascot(look: Look): Look {
   }
   return { ...look, theme: { ...look.theme, mascot: null } };
 }
+
+export function resetMascot(look: Look): Look {
+  const mascot = shownMascot(look);
+  if (!mascot) {
+    return look;
+  }
+  const { path: _path, ...defaults } = mascotFromPath(mascot.path);
+  return changeMascot(look, { ...defaults, layer: undefined, position: undefined });
+}
