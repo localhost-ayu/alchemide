@@ -14,18 +14,21 @@ Git view and projects: an uncommitted changes tab with side-by-side diffs, a bra
 ### Added
 
 - Recent projects: the project name at the top of the explorer (or `Ctrl+Alt+O`) opens a searchable list of recent folders and "Open folder…"; with no folder open, the explorer lists them under the open button
-
-### Added
-
 - The Git history shows how long ago each commit was made and whether it is only local or already on the remote
 - Branch picker in the Git dock: local and remote branches with the last commit author, how long ago and its subject, a search field, and creating a branch from the typed name
+- Uncommitted changes tab: every changed file with its diff side by side or unified, syntax highlighting, collapsed unchanged lines, scrolling both ways, `+N −M` per file, Open file, Stage/Unstage, Stage all and Commit. The Git dock shows `+N −M` per file and a "View changes" button
+
+## [0.10.0] - 2026-11-27
+
+Languages: the interface, commands and error messages in Brazilian Portuguese or English, chosen in Settings → General (it follows the system by default).
 
 ### Added
 
-- Uncommitted changes tab: every changed file with its diff side by side or unified, syntax highlighting, collapsed unchanged lines, scrolling both ways, `+N −M` per file, Open file, Stage/Unstage, Stage all and Commit. The Git dock shows `+N −M` per file and a "View changes" button
+- Interface language: Settings → General → Language (System, Português (Brasil), English), switched live. System follows the operating system language
 
 ### Changed
 
+- Error messages from the backend (files, Git, Docker, terminal, updates…) follow the interface language too
 - The whole interface is available in Brazilian Portuguese: menus, commands, panels, settings, the theme editor, the Git dock, Docker, search, the terminal and messages
 
 ### Fixed
@@ -39,14 +42,7 @@ File operations: create, rename and delete files and folders from the explorer.
 
 ### Added
 
-- Interface language: Settings → General → Language (System, Português (Brasil), English), switched live. System follows the operating system language
-
-### Added
-
 - Rename (`F2`) and delete (`Delete`, to the system trash after a confirmation) from the explorer, with a right-click menu that also has New file, New folder and Copy path. Open tabs follow a rename and close on delete
-
-### Added
-
 - Create files and folders from the explorer: buttons in its header, or `Ctrl+N` for a new file. The name is typed in the tree, inside the selected folder; `utils/date.ts` also creates the folder. A new file opens in the editor, and an existing name is refused
 
 ## [0.8.0] - 2026-11-27
@@ -85,9 +81,6 @@ Workspace, terminal and Git: resizable panels, a customizable terminal, open fil
 
 - Keyboard shortcuts in the settings: record a new shortcut (one key or a two-step chord), remove it or reset it; shortcuts used by more than one command are flagged
 - Git dock on the right (small tab or `Ctrl+Shift+G`): changed files with their diff, stage and unstage per file, stage all, commit with a message (`Ctrl+Enter`), and the history with the diff of each commit
-
-### Added
-
 - `Ctrl+O` opens a single file with the system dialog, even outside the open folder; `Ctrl+K Ctrl+O` opens a folder. Both are in the command palette
 - Resize the sidebar and the terminal by dragging their edge (or with the arrow keys on the focused edge); sizes are remembered and a double click restores the default
 - Terminal settings: follow the theme or use one of four palettes (Reagent, Midnight ink, Paper, Ember), its own font and line height, cursor shape and blinking, padding, scrollback lines and a visual bell; changes apply to open terminals right away
