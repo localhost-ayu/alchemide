@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-28
+
+Theme editor: choose, change and remove the background and the mascot from the editor itself, and changing the mascot image keeps its corner, size and opacity.
+
 ### Added
 
 - Choose, change and remove the background and the mascot right in the theme editor, with a live preview; Cancel and Undo changes bring back what you had, and changing a file keeps its adjustments
@@ -246,8 +250,10 @@ First release: a lightweight editor for Windows and Linux (including WSL) with m
 
 - Browser mode with a mocked backend (`pnpm dev:web`) and a Linux dev container
 
-[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.11.0...HEAD
-[0.11.0]: https://github.com/localhost-ayu/alchemide/compare/v0.9.0...v0.11.0
+[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/localhost-ayu/alchemide/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/localhost-ayu/alchemide/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/localhost-ayu/alchemide/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/localhost-ayu/alchemide/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/localhost-ayu/alchemide/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/localhost-ayu/alchemide/compare/v0.6.2...v0.7.0
