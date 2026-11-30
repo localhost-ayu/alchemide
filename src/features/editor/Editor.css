@@ -262,15 +262,31 @@
   background: color-mix(in srgb, var(--color-error) 14%, transparent);
 }
 
-.editor-minimap {
+.cm-editor .cm-minimap-gutter .cm-minimap-inner canvas {
+  width: var(--minimap-width, 64px);
+  max-width: none !important;
+  height: auto;
+}
+
+.cm-editor .cm-minimap-gutter {
+  width: var(--minimap-width, 64px);
+  border-left: 1px solid var(--color-border);
   opacity: var(--minimap-opacity, 0.8);
   transition: opacity var(--motion) ease;
 }
 
-.editor-minimap:hover {
+.cm-editor .cm-minimap-gutter:hover {
   opacity: 1;
 }
 
-.cm-editor .cm-minimap-gutter {
+[data-minimap-placement="over"] .cm-editor .cm-minimap-gutter {
+  width: 0;
+  border-left: 0;
+}
+
+[data-minimap-placement="over"] .cm-editor .cm-minimap-inner {
+  width: var(--minimap-width, 64px);
   border-left: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  backdrop-filter: blur(6px);
 }

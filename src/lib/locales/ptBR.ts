@@ -456,4 +456,11 @@ export const ptBR: Messages = {
   "settings.minimapAlways": "Sempre destacada",
   "settings.minimapHover": "Só ao passar o mouse",
   "editor.toggleMinimap": "Mostrar ou esconder o minimapa",
+  "settings.minimapSize": "Tamanho do minimapa",
+  "settings.minimapSmall": "Pequeno",
+  "settings.minimapMedium": "Médio",
+  "settings.minimapLarge": "Grande",
+  "settings.minimapPlacement": "Posição do minimapa",
+  "settings.minimapOver": "Por cima do código",
+  "settings.minimapBeside": "Ao lado do código",
 };

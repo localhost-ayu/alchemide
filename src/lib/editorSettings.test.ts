@@ -29,6 +29,8 @@ test("reads valid settings and falls back field by field", () => {
       minimapOpacity: 0.5,
       minimapText: "blocks",
       minimapOverlay: "mouse-over",
+      minimapSize: "small",
+      minimapPlacement: "beside",
     }),
   ).toEqual({
     fontFamily: "Fira Code",
@@ -43,6 +45,8 @@ test("reads valid settings and falls back field by field", () => {
     minimapOpacity: 0.5,
     minimapText: "blocks",
     minimapOverlay: "mouse-over",
+    minimapSize: "small",
+    minimapPlacement: "beside",
   });
   expect(
     readEditorSettings({
@@ -57,6 +61,8 @@ test("reads valid settings and falls back field by field", () => {
       minimapOpacity: 3,
       minimapText: "pixels",
       minimapOverlay: "never",
+      minimapSize: "huge",
+      minimapPlacement: "under",
       fontFamily: "x; } body { color: red",
     }),
   ).toEqual(DEFAULT_EDITOR_SETTINGS);
@@ -125,4 +131,17 @@ test("changing one setting keeps every other one, including the minimap", async 
   expect(useEditorSettings.getState()).toMatchObject({ minimap: false, minimapOpacity: 0.4 });
   expect(document.documentElement.style.getPropertyValue("--minimap-opacity")).toBe("0.4");
   await useEditorSettings.getState().update(DEFAULT_EDITOR_SETTINGS);
+});
+
+test("the minimap sits over the code at a medium width unless changed", async () => {
+  expect(DEFAULT_EDITOR_SETTINGS).toMatchObject({
+    minimapSize: "medium",
+    minimapPlacement: "over",
+  });
+  await useEditorSettings.getState().update({ minimapSize: "small", minimapPlacement: "beside" });
+  const root = document.documentElement;
+  expect(root.style.getPropertyValue("--minimap-width")).toBe("44px");
+  expect(root.dataset.minimapPlacement).toBe("beside");
+  await useEditorSettings.getState().update(DEFAULT_EDITOR_SETTINGS);
+  expect(root.style.getPropertyValue("--minimap-width")).toBe("64px");
 });

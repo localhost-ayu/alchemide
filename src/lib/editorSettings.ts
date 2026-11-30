@@ -15,6 +15,8 @@ export type EditorSettings = {
   minimapOpacity: number;
   minimapText: MinimapText;
   minimapOverlay: MinimapOverlay;
+  minimapSize: MinimapSize;
+  minimapPlacement: MinimapPlacement;
 };
 
 export const MINIMAP_TEXTS = ["characters", "blocks"] as const;
@@ -22,6 +24,13 @@ export const MINIMAP_OVERLAYS = ["always", "mouse-over"] as const;
 
 export type MinimapText = (typeof MINIMAP_TEXTS)[number];
 export type MinimapOverlay = (typeof MINIMAP_OVERLAYS)[number];
+
+export const MINIMAP_WIDTHS = { small: 44, medium: 64, large: 100 } as const;
+export const MINIMAP_SIZES = ["small", "medium", "large"] as const;
+export const MINIMAP_PLACEMENTS = ["over", "beside"] as const;
+
+export type MinimapSize = (typeof MINIMAP_SIZES)[number];
+export type MinimapPlacement = (typeof MINIMAP_PLACEMENTS)[number];
 
 export const TAB_SIZES = [2, 4, 8] as const;
 
@@ -53,6 +62,8 @@ export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
   minimapOpacity: 0.8,
   minimapText: "characters",
   minimapOverlay: "always",
+  minimapSize: "medium",
+  minimapPlacement: "over",
 };
 
 const FONT_FALLBACK = '"Cascadia Code", "JetBrains Mono", ui-monospace, monospace';
@@ -97,6 +108,12 @@ export function readEditorSettings(raw: unknown): EditorSettings {
     minimapOverlay:
       MINIMAP_OVERLAYS.find((overlay) => overlay === fields.minimapOverlay) ??
       DEFAULT_EDITOR_SETTINGS.minimapOverlay,
+    minimapSize:
+      MINIMAP_SIZES.find((size) => size === fields.minimapSize) ??
+      DEFAULT_EDITOR_SETTINGS.minimapSize,
+    minimapPlacement:
+      MINIMAP_PLACEMENTS.find((placement) => placement === fields.minimapPlacement) ??
+      DEFAULT_EDITOR_SETTINGS.minimapPlacement,
   };
 }
 
@@ -114,6 +131,8 @@ function applyToDocument(settings: EditorSettings): void {
   root.style.setProperty("--editor-line-height", String(settings.lineHeight));
   root.style.setProperty("--code-ligatures", settings.ligatures ? "normal" : "none");
   root.style.setProperty("--minimap-opacity", String(settings.minimapOpacity));
+  root.style.setProperty("--minimap-width", `${MINIMAP_WIDTHS[settings.minimapSize]}px`);
+  root.dataset.minimapPlacement = settings.minimapPlacement;
   void loadBundledFont(settings.fontFamily);
   if (settings.zoom !== appliedZoom) {
     appliedZoom = settings.zoom;

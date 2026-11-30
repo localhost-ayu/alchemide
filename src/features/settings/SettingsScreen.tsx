@@ -4,6 +4,8 @@ import { useDismiss } from "../../lib/dismiss";
 import {
   LIMITS,
   MINIMAP_OVERLAYS,
+  MINIMAP_PLACEMENTS,
+  MINIMAP_SIZES,
   MINIMAP_TEXTS,
   nextZoom,
   TAB_SIZES,
@@ -41,6 +43,8 @@ export function SettingsScreen({ children }: SettingsScreenProps) {
   const minimapOpacity = useEditorSettings((state) => state.minimapOpacity);
   const minimapText = useEditorSettings((state) => state.minimapText);
   const minimapOverlay = useEditorSettings((state) => state.minimapOverlay);
+  const minimapSize = useEditorSettings((state) => state.minimapSize);
+  const minimapPlacement = useEditorSettings((state) => state.minimapPlacement);
   const update = useEditorSettings((state) => state.update);
 
   useEffect(
@@ -184,6 +188,40 @@ export function SettingsScreen({ children }: SettingsScreenProps) {
               checked={minimap}
               onChange={(event) => update({ minimap: event.target.checked })}
             />
+          </label>
+          <label className="settings__field">
+            <span>{t("settings.minimapSize")}</span>
+            <select
+              value={minimapSize}
+              disabled={!minimap}
+              onChange={(event) =>
+                update({
+                  minimapSize:
+                    MINIMAP_SIZES.find((size) => size === event.target.value) ?? "medium",
+                })
+              }
+            >
+              <option value="small">{t("settings.minimapSmall")}</option>
+              <option value="medium">{t("settings.minimapMedium")}</option>
+              <option value="large">{t("settings.minimapLarge")}</option>
+            </select>
+          </label>
+          <label className="settings__field">
+            <span>{t("settings.minimapPlacement")}</span>
+            <select
+              value={minimapPlacement}
+              disabled={!minimap}
+              onChange={(event) =>
+                update({
+                  minimapPlacement:
+                    MINIMAP_PLACEMENTS.find((placement) => placement === event.target.value) ??
+                    "over",
+                })
+              }
+            >
+              <option value="over">{t("settings.minimapOver")}</option>
+              <option value="beside">{t("settings.minimapBeside")}</option>
+            </select>
           </label>
           <label className="settings__field">
             <span>{t("settings.minimapOpacity")}</span>

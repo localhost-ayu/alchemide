@@ -451,4 +451,11 @@ export const en = {
   "settings.minimapAlways": "Always highlighted",
   "settings.minimapHover": "Only on hover",
   "editor.toggleMinimap": "Show or hide the minimap",
+  "settings.minimapSize": "Minimap size",
+  "settings.minimapSmall": "Small",
+  "settings.minimapMedium": "Medium",
+  "settings.minimapLarge": "Large",
+  "settings.minimapPlacement": "Minimap position",
+  "settings.minimapOver": "Over the code",
+  "settings.minimapBeside": "Beside the code",
 } as const satisfies Record<string, string>;
