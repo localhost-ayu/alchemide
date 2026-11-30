@@ -338,3 +338,12 @@
 .explorer__recent button:hover {
   background: var(--color-hover);
 }
+
+.tree__item[data-ignored="true"] {
+  opacity: 0.55;
+}
+
+.tree__ignored-group {
+  color: var(--color-muted);
+  font-style: italic;
+}

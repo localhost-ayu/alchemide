@@ -222,3 +222,12 @@ test("switches between recent projects", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "lab-notes" })).toBeVisible();
 });
+
+test("opens a .env file that git ignores", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open folder" }).click();
+  const env = page.getByRole("button", { name: ".env", exact: true });
+  await expect(env).toHaveAttribute("data-ignored", "true");
+  await env.click();
+  await expect(page.getByRole("textbox", { name: "Editing .env" })).toContainText("APP_ENV=local");
+});

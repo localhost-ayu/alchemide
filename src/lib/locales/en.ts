@@ -435,4 +435,11 @@ export const en = {
   "projects.openFolder": "Open folder…",
   "projects.none": "No recent project matches",
   "projects.command": "Open a recent project",
+  "explorer.settings": "Explorer",
+  "explorer.ignoredFiles": "Files ignored by git",
+  "explorer.ignoredDim": "Dimmed in place",
+  "explorer.ignoredGroup": "Grouped under “Ignored”",
+  "explorer.ignoredHide": "Hidden",
+  "explorer.ignoredGroupLabel": "Ignored ({count})",
+  "explorer.ignoredTitle": "Ignored by git",
 } as const satisfies Record<string, string>;

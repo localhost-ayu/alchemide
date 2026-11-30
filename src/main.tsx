@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
+import { initExplorerSettings } from "./features/explorer/useExplorerSettings";
 import { useWorkspaceStore } from "./features/explorer/useWorkspaceStore";
 import { initGeneralSettings } from "./features/settings/useGeneralSettings";
 import { initTerminalSettings } from "./features/terminal/useTerminalSettings";
@@ -15,6 +16,7 @@ import "./styles/global.css";
 
 setLanguagePreference("system");
 initThemes();
+initExplorerSettings();
 initMascotLock();
 initKeybindings();
 initGeneralSettings().then(({ reopenLastFolder }) => {

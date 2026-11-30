@@ -8,10 +8,12 @@ import {
   setMockLastFolder,
 } from "../../lib/ipc.mock";
 import { Explorer } from "./Explorer";
+import { DEFAULT_EXPLORER_SETTINGS, useExplorerSettings } from "./useExplorerSettings";
 import { useWorkspaceStore } from "./useWorkspaceStore";
 
 beforeEach(() => {
   resetMockFiles();
+  useExplorerSettings.setState(DEFAULT_EXPLORER_SETTINGS);
   useEditorStore.setState({ tabs: [], activePath: null, drafts: {} });
   useWorkspaceStore.setState({
     creating: null,
@@ -55,7 +57,7 @@ test("reloads an open folder when the disk changes", async () => {
   const root = "/home/user/sample-project";
   await screen.findByRole("button", { name: "README.md" });
 
-  setMockDir(root, [{ name: "NOTES.md", path: `${root}/NOTES.md`, isDir: false }]);
+  setMockDir(root, [{ name: "NOTES.md", path: `${root}/NOTES.md`, isDir: false, ignored: false }]);
   emitMockFsChange([root, `${root}/not-loaded`]);
 
   expect(await screen.findByRole("button", { name: "NOTES.md" })).toBeTruthy();
@@ -216,4 +218,31 @@ test("F2 renames the focused item and the open folder itself cannot be renamed",
 
   act(() => useWorkspaceStore.getState().startRename(ROOT));
   expect(useWorkspaceStore.getState().renaming).toBeNull();
+});
+
+test("shows files ignored by git dimmed, and their folder contents too", async () => {
+  await openSampleFolder();
+  const env = screen.getByRole("button", { name: ".env" });
+  expect(env.dataset.ignored).toBe("true");
+  expect(env.title).toContain("Ignored by git");
+  expect(screen.getByRole("button", { name: "README.md" }).dataset.ignored).toBe("false");
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "node_modules" }));
+  });
+  expect(screen.getByRole("button", { name: "react" }).dataset.ignored).toBe("true");
+});
+
+test("groups ignored files under a collapsible item, or hides them", async () => {
+  useExplorerSettings.setState({ ignored: "group" });
+  await openSampleFolder();
+  expect(screen.queryByRole("button", { name: ".env" })).toBeNull();
+  const group = screen.getByRole("button", { name: "Ignored (2)" });
+  expect(group.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(group);
+  expect(screen.getByRole("button", { name: ".env" })).toBeTruthy();
+
+  act(() => useExplorerSettings.setState({ ignored: "hide" }));
+  expect(screen.queryByRole("button", { name: /Ignored/ })).toBeNull();
+  expect(screen.queryByRole("button", { name: ".env" })).toBeNull();
 });

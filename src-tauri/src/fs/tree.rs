@@ -1,4 +1,5 @@
 use std::cmp::Ordering;
+use std::collections::HashSet;
 use std::path::Path;
 
 use ignore::WalkBuilder;
@@ -10,22 +11,35 @@ pub struct Entry {
     pub name: String,
     pub path: String,
     pub is_dir: bool,
+    pub ignored: bool,
 }
 
-pub fn list_dir(dir: &Path) -> Vec<Entry> {
-    let walker = WalkBuilder::new(dir)
+fn children(dir: &Path, respect_ignores: bool) -> Vec<ignore::DirEntry> {
+    WalkBuilder::new(dir)
         .max_depth(Some(1))
         .hidden(false)
         .require_git(false)
+        .standard_filters(respect_ignores)
+        .hidden(false)
         .filter_entry(|entry| entry.file_name() != ".git")
-        .build();
-    let mut entries: Vec<Entry> = walker
+        .build()
         .filter_map(|result| result.ok())
         .filter(|entry| entry.depth() == 1)
+        .collect()
+}
+
+pub fn list_dir(dir: &Path) -> Vec<Entry> {
+    let kept: HashSet<_> = children(dir, true)
+        .into_iter()
+        .map(|entry| entry.into_path())
+        .collect();
+    let mut entries: Vec<Entry> = children(dir, false)
+        .into_iter()
         .map(|entry| Entry {
             name: entry.file_name().to_string_lossy().into_owned(),
             path: entry.path().to_string_lossy().into_owned(),
             is_dir: entry.file_type().is_some_and(|kind| kind.is_dir()),
+            ignored: !kept.contains(entry.path()),
         })
         .collect();
     entries.sort_by(compare_entries);
@@ -83,6 +97,14 @@ mod tests {
         entries.iter().map(|entry| entry.name.as_str()).collect()
     }
 
+    fn ignored(entries: &[Entry]) -> Vec<&str> {
+        entries
+            .iter()
+            .filter(|entry| entry.ignored)
+            .map(|entry| entry.name.as_str())
+            .collect()
+    }
+
     fn project() -> TempDir {
         let dir = TempDir::new().expect("temp dir");
         fs::create_dir_all(dir.path().join("src/nested")).expect("src");
@@ -103,27 +125,37 @@ mod tests {
         let dir = project();
         assert_eq!(
             names(&list_dir(dir.path())),
-            [".github", "src", ".gitignore", "b.ts", "README.md"]
+            [
+                ".github",
+                "dist",
+                "src",
+                ".gitignore",
+                "app.log",
+                "b.ts",
+                "README.md"
+            ]
         );
     }
 
     #[test]
-    fn skips_gitignored_entries_and_the_git_folder() {
+    fn marks_gitignored_entries_and_hides_the_git_folder() {
         let dir = project();
+        fs::write(dir.path().join(".env"), "SECRET=1").expect(".env");
+        fs::write(dir.path().join(".gitignore"), "dist\n*.log\n.env\n").expect(".gitignore");
         let entries = list_dir(dir.path());
-        let listed = names(&entries);
-        assert!(!listed.contains(&"dist"));
-        assert!(!listed.contains(&"app.log"));
-        assert!(!listed.contains(&".git"));
+        assert_eq!(ignored(&entries), ["dist", ".env", "app.log"]);
+        assert!(!names(&entries).contains(&".git"));
+        assert!(entries
+            .iter()
+            .any(|entry| entry.name == "b.ts" && !entry.ignored));
     }
 
     #[test]
     fn applies_the_root_gitignore_inside_subfolders() {
         let dir = project();
-        assert_eq!(
-            names(&list_dir(&dir.path().join("src"))),
-            ["nested", "main.ts"]
-        );
+        let entries = list_dir(&dir.path().join("src"));
+        assert_eq!(names(&entries), ["nested", "debug.log", "main.ts"]);
+        assert_eq!(ignored(&entries), ["debug.log"]);
     }
 
     #[test]

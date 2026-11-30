@@ -1,5 +1,7 @@
 import { useEditorStore } from "../../lib/editorStore";
+import { useT } from "../../lib/i18n";
 import type { Entry } from "../../lib/types";
+import { EntryList } from "./EntryList";
 import { NewEntryInput } from "./NewEntryInput";
 import { RenameInput } from "./RenameInput";
 import { useWorkspaceStore } from "./useWorkspaceStore";
@@ -7,9 +9,12 @@ import { useWorkspaceStore } from "./useWorkspaceStore";
 type TreeItemProps = {
   entry: Entry;
   depth: number;
+  dimmed?: boolean;
 };
 
-export function TreeItem({ entry, depth }: TreeItemProps) {
+export function TreeItem({ entry, depth, dimmed = false }: TreeItemProps) {
+  const t = useT();
+  const ignored = dimmed || entry.ignored;
   const isOpen = useWorkspaceStore((state) => state.expanded[entry.path] ?? false);
   const isSelected = useWorkspaceStore((state) => state.selected === entry.path);
   const children = useWorkspaceStore((state) => state.children[entry.path]);
@@ -40,9 +45,10 @@ export function TreeItem({ entry, depth }: TreeItemProps) {
           type="button"
           className="tree__item"
           data-selected={isSelected}
+          data-ignored={ignored}
           aria-expanded={entry.isDir ? isOpen : undefined}
           style={{ paddingLeft: `${8 + depth * 12}px` }}
-          title={entry.path}
+          title={ignored ? `${entry.path} · ${t("explorer.ignoredTitle")}` : entry.path}
           onClick={handleClick}
           onContextMenu={(event) => {
             event.preventDefault();
@@ -58,9 +64,7 @@ export function TreeItem({ entry, depth }: TreeItemProps) {
       {entry.isDir && isOpen && children && (
         <ul className="tree">
           {creatingHere && <NewEntryInput depth={depth + 1} />}
-          {children.map((child) => (
-            <TreeItem key={child.path} entry={child} depth={depth + 1} />
-          ))}
+          <EntryList entries={children} depth={depth + 1} dimmed={ignored} />
         </ul>
       )}
     </li>

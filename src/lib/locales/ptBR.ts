@@ -440,4 +440,11 @@ export const ptBR: Messages = {
   "projects.openFolder": "Abrir pasta…",
   "projects.none": "Nenhum projeto recente encontrado",
   "projects.command": "Abrir um projeto recente",
+  "explorer.settings": "Explorador",
+  "explorer.ignoredFiles": "Arquivos ignorados pelo git",
+  "explorer.ignoredDim": "Apagados no lugar",
+  "explorer.ignoredGroup": "Agrupados em “Ignorados”",
+  "explorer.ignoredHide": "Escondidos",
+  "explorer.ignoredGroupLabel": "Ignorados ({count})",
+  "explorer.ignoredTitle": "Ignorado pelo git",
 };

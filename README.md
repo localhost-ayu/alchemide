@@ -14,7 +14,7 @@ A lightweight, mood-themed code editor built with Tauri, React and CodeMirror.
 - **Snippets** in the VS Code format: your own files, an import from VS Code and built-in packs for
   PHP, Laravel, CodeIgniter 3 and 4, JS/TS, Node.js, React, Next.js, Rust, Python, Go, SQL and
   SQL Server ([docs/snippets.md](docs/snippets.md))
-- **Explorer:** respects `.gitignore`; create, rename and delete to the trash; recent projects
+- **Explorer:** files ignored by git (like `.env`) dimmed, grouped or hidden; create, rename and delete to the trash; recent projects
   (`Ctrl+Alt+O`); open a single file (`Ctrl+O`) or a folder (`Ctrl+K Ctrl+O`)
 - **Git:** a dock with changes, stage and commit, history with local/pushed badges, a branch picker
   with search and create, and an uncommitted changes tab with side-by-side diffs

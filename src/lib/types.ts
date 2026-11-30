@@ -12,6 +12,7 @@ export type Entry = {
   name: string;
   path: string;
   isDir: boolean;
+  ignored: boolean;
 };
 
 export type FileContent = {

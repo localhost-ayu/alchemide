@@ -2,6 +2,7 @@ import { type CSSProperties, useEffect } from "react";
 import { DockerPanel } from "../features/docker/DockerPanel";
 import { Editor } from "../features/editor/Editor";
 import { Explorer } from "../features/explorer/Explorer";
+import { ExplorerSettings } from "../features/explorer/ExplorerSettings";
 import { GitDock } from "../features/git/GitDock";
 import { MarkdownPane } from "../features/markdown/MarkdownPane";
 import { CommandPalette } from "../features/palette/CommandPalette";
@@ -203,6 +204,7 @@ export function App() {
       <SettingsScreen>
         <ThemeSettings />
         <LayoutSettings />
+        <ExplorerSettings />
         <TerminalSettings />
         <SnippetSettings />
         <UpdateSettings />
