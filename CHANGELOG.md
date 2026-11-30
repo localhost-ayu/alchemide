@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-30
+
+A minimap in the editor, with its own settings.
+
 ### Added
 
 - Minimap on the right of the editor to see the whole file and scroll fast. Settings → Editor turns it on or off (also a command) and sets its opacity, characters or blocks, and whether the visible area is always highlighted or only on hover
@@ -262,7 +266,8 @@ First release: a lightweight editor for Windows and Linux (including WSL) with m
 
 - Browser mode with a mocked backend (`pnpm dev:web`) and a Linux dev container
 
-[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/localhost-ayu/alchemide/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/localhost-ayu/alchemide/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/localhost-ayu/alchemide/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/localhost-ayu/alchemide/compare/v0.10.0...v0.11.0
