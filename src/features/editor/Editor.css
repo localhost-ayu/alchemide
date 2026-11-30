@@ -264,7 +264,6 @@
 
 .cm-editor .cm-minimap-gutter .cm-minimap-inner canvas {
   width: var(--minimap-width, 64px);
-  max-width: none !important;
   height: auto;
 }
 
