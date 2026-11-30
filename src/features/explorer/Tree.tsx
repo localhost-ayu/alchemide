@@ -1,6 +1,6 @@
 import { useT } from "../../lib/i18n";
+import { EntryList } from "./EntryList";
 import { NewEntryInput } from "./NewEntryInput";
-import { TreeItem } from "./TreeItem";
 import { useWorkspaceStore } from "./useWorkspaceStore";
 
 type TreeProps = {
@@ -34,9 +34,7 @@ export function Tree({ root }: TreeProps) {
       }}
     >
       {creatingHere && <NewEntryInput depth={0} />}
-      {entries.map((entry) => (
-        <TreeItem key={entry.path} entry={entry} depth={0} />
-      ))}
+      <EntryList entries={entries} depth={0} dimmed={false} />
     </ul>
   );
 }

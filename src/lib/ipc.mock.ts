@@ -34,24 +34,32 @@ const root = "/home/user/sample-project";
 
 const tree: Record<string, Entry[]> = {
   [root]: [
-    { name: "public", path: `${root}/public`, isDir: true },
-    { name: "src", path: `${root}/src`, isDir: true },
-    { name: "index.php", path: `${root}/index.php`, isDir: false },
-    { name: "package.json", path: `${root}/package.json`, isDir: false },
-    { name: "query.sql", path: `${root}/query.sql`, isDir: false },
-    { name: "README.md", path: `${root}/README.md`, isDir: false },
+    { name: "public", path: `${root}/public`, isDir: true, ignored: false },
+    { name: "src", path: `${root}/src`, isDir: true, ignored: false },
+    { name: "index.php", path: `${root}/index.php`, isDir: false, ignored: false },
+    { name: "package.json", path: `${root}/package.json`, isDir: false, ignored: false },
+    { name: "query.sql", path: `${root}/query.sql`, isDir: false, ignored: false },
+    { name: "README.md", path: `${root}/README.md`, isDir: false, ignored: false },
+    { name: ".env", path: `${root}/.env`, isDir: false, ignored: true },
+    { name: "node_modules", path: `${root}/node_modules`, isDir: true, ignored: true },
   ],
-  [`${root}/public`]: [{ name: "index.html", path: `${root}/public/index.html`, isDir: false }],
+  [`${root}/public`]: [
+    { name: "index.html", path: `${root}/public/index.html`, isDir: false, ignored: false },
+  ],
   [`${root}/src`]: [
-    { name: "App.tsx", path: `${root}/src/App.tsx`, isDir: false },
-    { name: "main.ts", path: `${root}/src/main.ts`, isDir: false },
-    { name: "styles.css", path: `${root}/src/styles.css`, isDir: false },
+    { name: "App.tsx", path: `${root}/src/App.tsx`, isDir: false, ignored: false },
+    { name: "main.ts", path: `${root}/src/main.ts`, isDir: false, ignored: false },
+    { name: "styles.css", path: `${root}/src/styles.css`, isDir: false, ignored: false },
+  ],
+  [`${root}/node_modules`]: [
+    { name: "react", path: `${root}/node_modules/react`, isDir: true, ignored: false },
   ],
 };
 
 const LOOSE_FILE = "/home/user/notes/todo.md";
 
 const files: Record<string, string> = {
+  [`${root}/.env`]: "APP_ENV=local\nDB_HOST=127.0.0.1\n",
   [LOOSE_FILE]: "# Notes\n\n- [ ] Water the plants\n",
   [`${root}/README.md`]: [
     "# Sample project",
@@ -126,6 +134,9 @@ export function listFiles(): Promise<ProjectFile[]> {
   const files: ProjectFile[] = [];
   const visit = (dir: string) => {
     for (const entry of tree[dir] ?? []) {
+      if (entry.ignored) {
+        continue;
+      }
       if (entry.isDir) {
         visit(entry.path);
       } else {
@@ -988,7 +999,7 @@ export function createEntry(parent: string, name: string, isDir: boolean): Promi
     }
     if (!existing) {
       const folder = !last || isDir;
-      tree[dir] = sortEntries([...entries, { name: part, path, isDir: folder }]);
+      tree[dir] = sortEntries([...entries, { name: part, path, isDir: folder, ignored: false }]);
       if (folder) {
         tree[path] = tree[path] ?? [];
       } else {

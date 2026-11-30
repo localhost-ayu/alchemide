@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The explorer shows files ignored by git, such as `.env`, dimmed in place. Settings → Explorer can group them under a collapsible "Ignored" item or hide them as before; search and quick open still skip them
+
 ## [0.12.0] - 2026-11-28
 
 Theme editor: choose, change and remove the background and the mascot from the editor itself, and changing the mascot image keeps its corner, size and opacity.
