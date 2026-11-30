@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-30
+
+Files ignored by git, such as .env, show in the explorer.
+
 ### Changed
 
 - The explorer shows files ignored by git, such as `.env`, dimmed in place. Settings → Explorer can group them under a collapsible "Ignored" item or hide them as before; search and quick open still skip them
@@ -254,7 +258,8 @@ First release: a lightweight editor for Windows and Linux (including WSL) with m
 
 - Browser mode with a mocked backend (`pnpm dev:web`) and a Linux dev container
 
-[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/localhost-ayu/alchemide/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/localhost-ayu/alchemide/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/localhost-ayu/alchemide/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/localhost-ayu/alchemide/compare/v0.9.0...v0.10.0
