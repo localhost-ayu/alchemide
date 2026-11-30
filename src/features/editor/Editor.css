@@ -261,3 +261,16 @@
 .file-diff .cm-deletedChunk {
   background: color-mix(in srgb, var(--color-error) 14%, transparent);
 }
+
+.editor-minimap {
+  opacity: var(--minimap-opacity, 0.8);
+  transition: opacity var(--motion) ease;
+}
+
+.editor-minimap:hover {
+  opacity: 1;
+}
+
+.cm-editor .cm-minimap-gutter {
+  border-left: 1px solid var(--color-border);
+}

@@ -442,4 +442,13 @@ export const en = {
   "explorer.ignoredHide": "Hidden",
   "explorer.ignoredGroupLabel": "Ignored ({count})",
   "explorer.ignoredTitle": "Ignored by git",
+  "settings.minimap": "Minimap",
+  "settings.minimapOpacity": "Minimap opacity",
+  "settings.minimapText": "Minimap text",
+  "settings.minimapCharacters": "Characters",
+  "settings.minimapBlocks": "Blocks",
+  "settings.minimapOverlay": "Visible area",
+  "settings.minimapAlways": "Always highlighted",
+  "settings.minimapHover": "Only on hover",
+  "editor.toggleMinimap": "Show or hide the minimap",
 } as const satisfies Record<string, string>;

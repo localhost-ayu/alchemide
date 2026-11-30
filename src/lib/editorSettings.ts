@@ -11,7 +11,17 @@ export type EditorSettings = {
   zoom: number;
   tabSize: number;
   inlineBlame: boolean;
+  minimap: boolean;
+  minimapOpacity: number;
+  minimapText: MinimapText;
+  minimapOverlay: MinimapOverlay;
 };
+
+export const MINIMAP_TEXTS = ["characters", "blocks"] as const;
+export const MINIMAP_OVERLAYS = ["always", "mouse-over"] as const;
+
+export type MinimapText = (typeof MINIMAP_TEXTS)[number];
+export type MinimapOverlay = (typeof MINIMAP_OVERLAYS)[number];
 
 export const TAB_SIZES = [2, 4, 8] as const;
 
@@ -20,6 +30,7 @@ export const LIMITS = {
   terminalFontSize: { min: 10, max: 28, step: 1 },
   lineHeight: { min: 1.2, max: 2.2, step: 0.1 },
   zoom: { min: 0.7, max: 1.6, step: 0.05 },
+  minimapOpacity: { min: 0.2, max: 1, step: 0.05 },
 } as const;
 
 export const ZOOM_LEVELS = [0.75, 0.85, 0.9, 1, 1.1, 1.25, 1.4, 1.5];
@@ -38,6 +49,10 @@ export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
   zoom: 1,
   tabSize: 2,
   inlineBlame: true,
+  minimap: true,
+  minimapOpacity: 0.8,
+  minimapText: "characters",
+  minimapOverlay: "always",
 };
 
 const FONT_FALLBACK = '"Cascadia Code", "JetBrains Mono", ui-monospace, monospace';
@@ -74,6 +89,14 @@ export function readEditorSettings(raw: unknown): EditorSettings {
       typeof fields.inlineBlame === "boolean"
         ? fields.inlineBlame
         : DEFAULT_EDITOR_SETTINGS.inlineBlame,
+    minimap: typeof fields.minimap === "boolean" ? fields.minimap : DEFAULT_EDITOR_SETTINGS.minimap,
+    minimapOpacity: readNumber(fields, "minimapOpacity"),
+    minimapText:
+      MINIMAP_TEXTS.find((text) => text === fields.minimapText) ??
+      DEFAULT_EDITOR_SETTINGS.minimapText,
+    minimapOverlay:
+      MINIMAP_OVERLAYS.find((overlay) => overlay === fields.minimapOverlay) ??
+      DEFAULT_EDITOR_SETTINGS.minimapOverlay,
   };
 }
 
@@ -90,6 +113,7 @@ function applyToDocument(settings: EditorSettings): void {
   root.style.setProperty("--editor-font-size", `${settings.fontSize}px`);
   root.style.setProperty("--editor-line-height", String(settings.lineHeight));
   root.style.setProperty("--code-ligatures", settings.ligatures ? "normal" : "none");
+  root.style.setProperty("--minimap-opacity", String(settings.minimapOpacity));
   void loadBundledFont(settings.fontFamily);
   if (settings.zoom !== appliedZoom) {
     appliedZoom = settings.zoom;
@@ -101,19 +125,9 @@ type EditorSettingsState = EditorSettings & {
   update: (changes: Partial<EditorSettings>) => Promise<void>;
 };
 
-function pick(state: EditorSettings): EditorSettings {
-  const { fontFamily, fontSize, terminalFontSize, lineHeight, ligatures, zoom, tabSize } = state;
-  const { inlineBlame } = state;
-  return {
-    fontFamily,
-    fontSize,
-    terminalFontSize,
-    lineHeight,
-    ligatures,
-    zoom,
-    tabSize,
-    inlineBlame,
-  };
+function pick(state: EditorSettingsState): EditorSettings {
+  const { update: _update, ...settings } = state;
+  return settings;
 }
 
 export const useEditorSettings = create<EditorSettingsState>((set, get) => ({

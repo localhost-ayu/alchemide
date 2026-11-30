@@ -231,3 +231,16 @@ test("opens a .env file that git ignores", async ({ page }) => {
   await env.click();
   await expect(page.getByRole("textbox", { name: "Editing .env" })).toContainText("APP_ENV=local");
 });
+
+test("shows the minimap and hides it from the command palette", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open folder" }).click();
+  await page.getByRole("button", { name: "README.md", exact: true }).click();
+  const minimap = page.locator(".editor-minimap");
+  await expect(minimap).toBeVisible();
+
+  await page.keyboard.press("Control+Shift+P");
+  await page.getByRole("combobox", { name: "Run a command" }).fill("minimap");
+  await page.keyboard.press("Enter");
+  await expect(minimap).toHaveCount(0);
+});

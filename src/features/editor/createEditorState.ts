@@ -17,17 +17,20 @@ import {
   keymap,
   lineNumbers,
 } from "@codemirror/view";
+import { useEditorSettings } from "../../lib/editorSettings";
 import type { Tab } from "../../lib/editorStore";
 import { t } from "../../lib/i18n";
 import { editorTheme } from "./editorTheme";
 import { highlightStyle } from "./highlightStyle";
 import { blameField, showInlineBlame } from "./inlineBlame";
 import { languageSupport } from "./languageSupport";
+import { minimapExtension } from "./minimap";
 import { snippetCompletion } from "./snippetCompletion";
 
 export const indentation = new Compartment();
 export const languageServer = new Compartment();
 export const inlineBlame = new Compartment();
+export const minimap = new Compartment();
 
 export function indentationFor(tabSize: number): Extension {
   return [EditorState.tabSize.of(tabSize), indentUnit.of(" ".repeat(tabSize))];
@@ -60,6 +63,7 @@ export function createEditorState(
       languageServer.of([]),
       blameField,
       inlineBlame.of(showBlame ? showInlineBlame() : []),
+      minimap.of(minimapExtension(useEditorSettings.getState())),
       editorTheme,
       EditorView.contentAttributes.of({ "aria-label": t("editor.editing", { name: file.name }) }),
       onUpdate,
