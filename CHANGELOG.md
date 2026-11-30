@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The minimap is smaller and floats over the right edge of the code on a translucent background, so it no longer pushes or cuts long lines. Settings → Editor sets its size (small, medium, large) and whether it sits over or beside the code
+
 ## [0.14.0] - 2026-11-30
 
 A minimap in the editor, with its own settings.
