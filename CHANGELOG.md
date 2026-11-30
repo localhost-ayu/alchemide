@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-11-30
+
+A smaller minimap that floats over the code.
+
 ### Changed
 
 - The minimap is smaller and floats over the right edge of the code on a translucent background, so it no longer pushes or cuts long lines. Settings → Editor sets its size (small, medium, large) and whether it sits over or beside the code
@@ -270,7 +274,8 @@ First release: a lightweight editor for Windows and Linux (including WSL) with m
 
 - Browser mode with a mocked backend (`pnpm dev:web`) and a Linux dev container
 
-[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/localhost-ayu/alchemide/compare/v0.14.1...HEAD
+[0.14.1]: https://github.com/localhost-ayu/alchemide/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/localhost-ayu/alchemide/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/localhost-ayu/alchemide/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/localhost-ayu/alchemide/compare/v0.11.0...v0.12.0
