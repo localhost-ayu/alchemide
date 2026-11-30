@@ -25,6 +25,10 @@ test("reads valid settings and falls back field by field", () => {
       zoom: 1.25,
       tabSize: 4,
       inlineBlame: false,
+      minimap: false,
+      minimapOpacity: 0.5,
+      minimapText: "blocks",
+      minimapOverlay: "mouse-over",
     }),
   ).toEqual({
     fontFamily: "Fira Code",
@@ -35,6 +39,10 @@ test("reads valid settings and falls back field by field", () => {
     zoom: 1.25,
     tabSize: 4,
     inlineBlame: false,
+    minimap: false,
+    minimapOpacity: 0.5,
+    minimapText: "blocks",
+    minimapOverlay: "mouse-over",
   });
   expect(
     readEditorSettings({
@@ -45,6 +53,10 @@ test("reads valid settings and falls back field by field", () => {
       zoom: 9,
       tabSize: 3,
       inlineBlame: "no",
+      minimap: "yes",
+      minimapOpacity: 3,
+      minimapText: "pixels",
+      minimapOverlay: "never",
       fontFamily: "x; } body { color: red",
     }),
   ).toEqual(DEFAULT_EDITOR_SETTINGS);
@@ -105,4 +117,12 @@ test("changing one setting keeps the inline blame choice", async () => {
   await useEditorSettings.getState().update({ fontSize: 15 });
   expect(useEditorSettings.getState().inlineBlame).toBe(false);
   await useEditorSettings.getState().update({ inlineBlame: true });
+});
+
+test("changing one setting keeps every other one, including the minimap", async () => {
+  await useEditorSettings.getState().update({ minimap: false, minimapOpacity: 0.4 });
+  await useEditorSettings.getState().update({ tabSize: 4 });
+  expect(useEditorSettings.getState()).toMatchObject({ minimap: false, minimapOpacity: 0.4 });
+  expect(document.documentElement.style.getPropertyValue("--minimap-opacity")).toBe("0.4");
+  await useEditorSettings.getState().update(DEFAULT_EDITOR_SETTINGS);
 });

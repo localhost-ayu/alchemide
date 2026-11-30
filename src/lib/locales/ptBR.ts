@@ -447,4 +447,13 @@ export const ptBR: Messages = {
   "explorer.ignoredHide": "Escondidos",
   "explorer.ignoredGroupLabel": "Ignorados ({count})",
   "explorer.ignoredTitle": "Ignorado pelo git",
+  "settings.minimap": "Minimapa",
+  "settings.minimapOpacity": "Opacidade do minimapa",
+  "settings.minimapText": "Texto do minimapa",
+  "settings.minimapCharacters": "Caracteres",
+  "settings.minimapBlocks": "Blocos",
+  "settings.minimapOverlay": "Área visível",
+  "settings.minimapAlways": "Sempre destacada",
+  "settings.minimapHover": "Só ao passar o mouse",
+  "editor.toggleMinimap": "Mostrar ou esconder o minimapa",
 };

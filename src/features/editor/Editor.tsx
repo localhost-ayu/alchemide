@@ -16,10 +16,12 @@ import {
   indentationFor,
   inlineBlame,
   languageServer,
+  minimap,
 } from "./createEditorState";
 import { setShowFile } from "./editorWorkspace";
 import { setBlame, showInlineBlame } from "./inlineBlame";
 import { languageServerExtension, stopLanguageServers } from "./languageServers";
+import { minimapExtension } from "./minimap";
 import { requestCloseTab } from "./requestCloseTab";
 import { saveMessage } from "./saveMessage";
 import { Tabs } from "./Tabs";
@@ -151,6 +153,19 @@ export function Editor() {
       }
     }
   }, [tabs]);
+
+  const showMinimap = useEditorSettings((state) => state.minimap);
+  const minimapText = useEditorSettings((state) => state.minimapText);
+  const minimapOverlay = useEditorSettings((state) => state.minimapOverlay);
+  useEffect(() => {
+    const effects = minimap.reconfigure(
+      minimapExtension({ minimap: showMinimap, minimapText, minimapOverlay }),
+    );
+    for (const session of sessionsRef.current.values()) {
+      session.state = session.state.update({ effects }).state;
+    }
+    viewRef.current?.dispatch({ effects });
+  }, [showMinimap, minimapText, minimapOverlay]);
 
   const showBlame = useEditorSettings((state) => state.inlineBlame);
   useEffect(() => {
@@ -292,6 +307,14 @@ export function Editor() {
       setGlow((current) => (current === "a" ? "b" : "a"));
     };
     return registerCommands([
+      {
+        id: "editor.toggleMinimap",
+        title: t("editor.toggleMinimap"),
+        run: () => {
+          const { minimap: shown, update } = useEditorSettings.getState();
+          void update({ minimap: !shown });
+        },
+      },
       {
         id: "editor.showChanges",
         title: t("changes.show"),

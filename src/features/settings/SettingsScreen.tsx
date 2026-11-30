@@ -1,7 +1,14 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { registerCommands } from "../../lib/commands";
 import { useDismiss } from "../../lib/dismiss";
-import { nextZoom, TAB_SIZES, useEditorSettings } from "../../lib/editorSettings";
+import {
+  LIMITS,
+  MINIMAP_OVERLAYS,
+  MINIMAP_TEXTS,
+  nextZoom,
+  TAB_SIZES,
+  useEditorSettings,
+} from "../../lib/editorSettings";
 import { LANGUAGE_PREFERENCES, useT } from "../../lib/i18n";
 import { ShortcutSettings } from "./ShortcutSettings";
 import { filterSettings } from "./settingsSearch";
@@ -30,6 +37,10 @@ export function SettingsScreen({ children }: SettingsScreenProps) {
   const updateGeneral = useGeneralSettings((state) => state.update);
   const tabSize = useEditorSettings((state) => state.tabSize);
   const inlineBlame = useEditorSettings((state) => state.inlineBlame);
+  const minimap = useEditorSettings((state) => state.minimap);
+  const minimapOpacity = useEditorSettings((state) => state.minimapOpacity);
+  const minimapText = useEditorSettings((state) => state.minimapText);
+  const minimapOverlay = useEditorSettings((state) => state.minimapOverlay);
   const update = useEditorSettings((state) => state.update);
 
   useEffect(
@@ -165,6 +176,56 @@ export function SettingsScreen({ children }: SettingsScreenProps) {
               checked={inlineBlame}
               onChange={(event) => update({ inlineBlame: event.target.checked })}
             />
+          </label>
+          <label className="settings__field">
+            <span>{t("settings.minimap")}</span>
+            <input
+              type="checkbox"
+              checked={minimap}
+              onChange={(event) => update({ minimap: event.target.checked })}
+            />
+          </label>
+          <label className="settings__field">
+            <span>{t("settings.minimapOpacity")}</span>
+            <input
+              type="range"
+              {...LIMITS.minimapOpacity}
+              value={minimapOpacity}
+              disabled={!minimap}
+              onChange={(event) => update({ minimapOpacity: Number(event.target.value) })}
+            />
+          </label>
+          <label className="settings__field">
+            <span>{t("settings.minimapText")}</span>
+            <select
+              value={minimapText}
+              disabled={!minimap}
+              onChange={(event) =>
+                update({
+                  minimapText:
+                    MINIMAP_TEXTS.find((text) => text === event.target.value) ?? "characters",
+                })
+              }
+            >
+              <option value="characters">{t("settings.minimapCharacters")}</option>
+              <option value="blocks">{t("settings.minimapBlocks")}</option>
+            </select>
+          </label>
+          <label className="settings__field">
+            <span>{t("settings.minimapOverlay")}</span>
+            <select
+              value={minimapOverlay}
+              disabled={!minimap}
+              onChange={(event) =>
+                update({
+                  minimapOverlay:
+                    MINIMAP_OVERLAYS.find((overlay) => overlay === event.target.value) ?? "always",
+                })
+              }
+            >
+              <option value="always">{t("settings.minimapAlways")}</option>
+              <option value="mouse-over">{t("settings.minimapHover")}</option>
+            </select>
           </label>
         </section>
         {children}

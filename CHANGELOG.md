@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Minimap on the right of the editor to see the whole file and scroll fast. Settings → Editor turns it on or off (also a command) and sets its opacity, characters or blocks, and whether the visible area is always highlighted or only on hover
+
 ## [0.13.0] - 2026-11-30
 
 Files ignored by git, such as .env, show in the explorer.
